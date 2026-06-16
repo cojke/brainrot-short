@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brainrot Shorts — Make viral YouTube Shorts</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f3;
+      --text: #1a1a1a;
+      --text-muted: #6b6b6b;
+      --border: rgba(0,0,0,0.12);
+      --border-hover: rgba(0,0,0,0.25);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --bg-secondary: #242424;
+        --text: #f0f0f0;
+        --text-muted: #888;
+        --border: rgba(255,255,255,0.12);
+        --border-hover: rgba(255,255,255,0.25);
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 0.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+    .nav-logo { font-weight: 500; font-size: 15px; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { font-size: 14px; color: var(--text-muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 3.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--bg-secondary);
+      border: 0.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.82; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 0.5px solid var(--border-hover);
+      border-radius: var(--radius-md);
+      padding: 11px 24px;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--bg-secondary); }
+
+    .divider { height: 0.5px; background: var(--border); margin: 0 2rem; }
+
+    section { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+    section h2 {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    section > p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+    }
+    .step-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+    .step-num { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+    .step-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .formats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+    }
+    .format-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+    }
+    .format-icon { font-size: 20px; margin-bottom: 8px; color: var(--text-muted); }
+    .format-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .format-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    .tips-list { display: flex; flex-direction: column; gap: 10px; }
+    .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .tip i { font-size: 18px; color: var(--text-muted); flex-shrink: 0; margin-top: 2px; }
+    .tip p { font-size: 14px; line-height: 1.55; }
+    .tip span { color: var(--text-muted); }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .tool-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .tool-card i { font-size: 22px; color: var(--text-muted); flex-shrink: 0; margin-top: 1px; }
+    .tool-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+    .tool-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    .cta-bottom {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      border-top: 0.5px solid var(--border);
+    }
+    .cta-bottom h2 { font-size: 26px; font-weight: 500; margin-bottom: 0.5rem; }
+    .cta-bottom p { font-size: 15px; color: var(--text-muted); margin-bottom: 1.75rem; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 0.5px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      section { padding: 2rem 1rem; }
+      .divider { margin: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">🧠 Brainrot Shorts</span>
+  <div class="nav-links">
+    <a href="#formula">Formula</a>
+    <a href="#formats">Formats</a>
+    <a href="#tips">Tips</a>
+    <a href="#tools">Tools</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">YouTube Shorts guide</div>
+  <h1>Make brainrot videos that actually go viral</h1>
+  <p>The no-fluff guide to creating addictive, high-retention YouTube Shorts that blow up — from concept to upload.</p>
+  <div class="cta-row">
+    <a class="btn-primary" href="#formula">Start here →</a>
+    <a class="btn-secondary" href="#tools">See the tools</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section id="formula">
+  <p class="section-label">How it works</p>
+  <h2>The brainrot formula</h2>
+  <p>Every viral Short hits the same psychological triggers. Here's the 5-step system.</p>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">Step 1</div>
+      <h3>The hook (0–2s)</h3>
+      <p>Open with a bold claim, absurd question, or shocking visual. No intros, no context.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">Step 2</div>
+      <h3>Split attention</h3>
+      <p>Layer gameplay (Subway Surfers, Minecraft) in the bottom half. Keeps viewers watching.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">Step 3</div>
+      <h3>Fast pacing</h3>
+      <p>Cut every 2–3 seconds. Use zooms, sound effects, and text overlays constantly.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">Step 4</div>
+      <h3>Looping ending</h3>
+      <p>End where you started, or leave a cliffhanger. Replays boost the algorithm.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">Step 5</div>
+      <h3>Upload daily</h3>
+      <p>Consistency beats perfection. 1 Short/day for 30 days beats 2 perfect videos.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="formats">
+  <p class="section-label">Content types</p>
+  <h2>Popular formats</h2>
+  <p>Pick a format and repeat it until it hits, then double down.</p>
+  <div class="formats">
+    <div class="format-card">
+      <div class="format-icon"><i class="ti ti-brain"></i></div>
+      <h3>Sigma facts</h3>
+      <p>Random, mind-blowing facts delivered fast with text-to-speech.</p>
+    </div>
+    <div class="format-card">
+      <div class="format-icon"><i class="ti ti-device-gamepad-2"></i></div>
+      <h3>Gameplay + voiceover</h3>
+      <p>Subway Surfers or Minecraft clips under a Reddit story or rant.</p>
+    </div>
+    <div class="format-card">
+      <div class="format-icon"><i class="ti ti-chart-bar"></i></div>
+      <h3>Tier lists & rankings</h3>
+      <p>Controversial rankings that make people comment and argue.</p>
+    </div>
+    <div class="format-card">
+      <div class="format-icon"><i class="ti ti-sparkles"></i></div>
+      <h3>AI-generated content</h3>
+      <p>Weird AI images, AI voices, AI art — the weirder the better.</p>
+    </div>
+    <div class="format-card">
+      <div class="format-icon"><i class="ti ti-messages"></i></div>
+      <h3>Fake texts / chats</h3>
+      <p>Dramatic or funny text message conversations acted out on screen.</p>
+    </div>
+    <div class="format-card">
+      <div class="format-icon"><i class="ti ti-eye"></i></div>
+      <h3>POV stories</h3>
+      <p>First-person scenarios: "POV: you're the last human on earth..."</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="tips">
+  <p class="section-label">Pro tips</p>
+  <h2>What actually gets views</h2>
+  <p>Small tweaks that make a big difference in retention and reach.</p>
+  <div class="tips-list">
+    <div class="tip">
+      <i class="ti ti-clock"></i>
+      <p>Keep it <span>under 45 seconds</span>. 15–30s Shorts see higher repeat views and algorithm push.</p>
+    </div>
+    <div class="tip">
+      <i class="ti ti-volume"></i>
+      <p>Use <span>TTS (text-to-speech)</span> voices — ElevenLabs or Murf. The robotic voice is part of the aesthetic.</p>
+    </div>
+    <div class="tip">
+      <i class="ti ti-typography"></i>
+      <p>Add <span>big, bold captions</span> on every word. Most people watch without sound.</p>
+    </div>
+    <div class="tip">
+      <i class="ti ti-hash"></i>
+      <p>Use <span>#Shorts</span> and 2–3 niche hashtags. Don't spam 20 tags.</p>
+    </div>
+    <div class="tip">
+      <i class="ti ti-flame"></i>
+      <p>Study your <span>retention curve</span> in YouTube Studio. If it drops at 3s, fix your hook.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="tools">
+  <p class="section-label">Tools</p>
+  <h2>What you need to make these</h2>
+  <p>All free or freemium — no expensive software required.</p>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <i class="ti ti-cut"></i>
+      <div>
+        <h3>CapCut</h3>
+        <p>Free editor built for Shorts. Auto-captions, templates, effects — perfect for beginners.</p>
+      </div>
+    </div>
+    <div class="tool-card">
+      <i class="ti ti-microphone"></i>
+      <div>
+        <h3>ElevenLabs</h3>
+        <p>Realistic TTS voices. Great for Reddit-style narration Shorts.</p>
+      </div>
+    </div>
+    <div class="tool-card">
+      <i class="ti ti-player-play"></i>
+      <div>
+        <h3>Gameplay footage</h3>
+        <p>Download Subway Surfers or Minecraft gameplay from YouTube (royalty-free channels).</p>
+      </div>
+    </div>
+    <div class="tool-card">
+      <i class="ti ti-music"></i>
+      <div>
+        <h3>YouTube Audio Library</h3>
+        <p>Free background music that won't get your video muted or claimed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-bottom">
+  <h2>Ready to cook? 🔥</h2>
+  <p>You've got the formula. Now pick a format and make your first Short today.</p>
+  <div class="cta-row">
+    <a class="btn-primary" href="#formula">Back to the formula →</a>
+    <a class="btn-secondary" href="#formats">Browse formats</a>
+  </div>
+</div>
+
+<footer>
+  Made with 🧠 — Brainrot Shorts Guide
+</footer>
+
+</body>
+</html>
